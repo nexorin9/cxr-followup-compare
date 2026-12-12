@@ -1,0 +1,199 @@
+/* 一屏三栏样式。原生 CSS，无构建步骤、无外部字体与图标库。
+   配色取向：科室侧屏幕常年亮着，深底 + 低饱和青灰，正文对比度按 WCAG AA 取。 */
+
+:root {
+  --bg: #10161c;
+  --pane: #18222b;
+  --pane-2: #1f2b36;
+  --line: #2c3b48;
+  --ink: #e6edf3;
+  --ink-dim: #9fb0bd;
+  --accent: #4fb6c8;
+  --ok: #6fbf8b;
+  --warn: #d8b45f;
+  --alert: #d98a6a;
+  --mute: #6d7c88;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--pane);
+}
+.topbar h1 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+.topbar-sub { margin: 4px 0 0; color: var(--ink-dim); font-size: 12px; }
+.topbar-form { display: flex; flex-direction: column; gap: 6px; min-width: 420px; }
+.topbar-form label { color: var(--ink-dim); font-size: 12px; }
+.topbar-form textarea {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+button {
+  background: var(--accent);
+  color: #06121a;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button[disabled] { background: var(--mute); cursor: progress; }
+.status { color: var(--ink-dim); font-size: 12px; }
+.status.is-error { color: var(--alert); }
+.status.is-done { color: var(--ok); }
+
+/* ---------- 三栏 ---------- */
+.workbench {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 360px;
+  gap: 12px;
+  padding: 12px;
+  height: calc(100% - 118px);
+}
+.pane {
+  background: var(--pane);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-y: auto;
+}
+.pane-title { margin: 0; font-size: 14px; color: var(--accent); letter-spacing: 1px; }
+.pane-hint { margin: 4px 0 10px; color: var(--ink-dim); font-size: 12px; }
+.empty-hint { color: var(--mute); font-size: 12px; }
+
+/* ---------- 左栏：依据帧 ---------- */
+.frame-pair { display: flex; flex-direction: column; gap: 10px; }
+.frame {
+  margin: 0;
+  padding: 8px;
+  background: var(--pane-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-height: 96px;
+}
+.frame figcaption { font-size: 12px; color: var(--ink-dim); margin-bottom: 6px; }
+.frame-meta { margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: 2px 8px; font-size: 12px; }
+.frame-meta dt { color: var(--mute); }
+.frame-meta dd { margin: 0; word-break: break-all; }
+.frame-thumb {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+.frame-detail { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.frame-detail h3 { margin: 0 0 6px; font-size: 12px; color: var(--ink-dim); }
+.frame-refs { margin: 0; padding-left: 18px; font-size: 12px; color: var(--ink-dim); word-break: break-all; }
+.delta-note { margin-top: 12px; font-size: 12px; color: var(--ink-dim); }
+
+/* ---------- 中栏：条目卡片 ---------- */
+.item-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.item-card {
+  background: var(--pane-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mute);
+  border-radius: 4px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.item-card:hover { border-color: var(--accent); }
+.item-card.is-selected { outline: 1px solid var(--accent); }
+.item-card.is-error { border-left-color: var(--alert); }
+/* 五值判定标签 */
+.verdict {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid currentColor;
+}
+.verdict-clear { color: var(--alert); }
+.verdict-slight { color: var(--warn); }
+.verdict-nochange { color: var(--ok); }
+.verdict-indeterminate { color: var(--mute); }
+/* 「无法判定」整条标灰：灰阶 + 半透明，不与已判定结论抢视线 */
+.item-card.is-indeterminate { filter: grayscale(1); opacity: 0.72; }
+.item-head { display: flex; align-items: center; gap: 10px; }
+.item-acc { color: var(--ink-dim); font-size: 12px; }
+.item-summary { margin: 6px 0 0; font-size: 13px; }
+/* 「无法判定」原因码：灰底小标签，与判定标签同一字号但不加边框，
+   排在摘要之后——先看结论，再看卡在哪一层 */
+.reason-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.reason-code {
+  background: rgba(127, 127, 127, 0.16);
+  color: var(--ink-dim);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.item-reason-text { margin: 4px 0 0; color: var(--mute); font-size: 12px; }
+.item-meta { margin: 4px 0 0; color: var(--mute); font-size: 12px; }
+.frame-open {
+  margin-top: 6px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+/* ---------- 右栏：调用链 ---------- */
+.recompute dl { display: grid; grid-template-columns: 72px 1fr; gap: 2px 8px; margin: 0 0 10px; font-size: 12px; }
+.recompute dt { color: var(--mute); }
+.recompute dd { margin: 0; word-break: break-all; }
+.tool-chain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.call-card {
+  background: var(--pane-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 12px;
+}
+.call-head { display: flex; justify-content: space-between; gap: 8px; }
+.call-name { color: var(--accent); }
+.call-status { color: var(--warn); }
+.call-args { margin: 6px 0 0; color: var(--ink-dim); word-break: break-all; }
+.call-probs { margin: 4px 0 0; color: var(--mute); }
+.call-detail[hidden] { display: none; }
+.call-detail { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; color: var(--ink-dim); }
+
+.footer {
+  padding: 6px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--pane);
+  color: var(--mute);
+  font-size: 12px;
+}

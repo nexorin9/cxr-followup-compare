@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>胸片前后对比质控 · 一屏复核</title>
+<!-- 静态资源全部来自本服务；不引任何外部 CDN，科室侧离线内网可直接打开 -->
+<link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-title">
+    <h1>胸片前后对比质控</h1>
+    <p class="topbar-sub">本次片与历史片并排看依据，逐条收结论，展开看工具调用与复算信息。</p>
+  </div>
+  <form id="batch-form" class="topbar-form" autocomplete="off">
+    <label for="batch-input">待复核批次（每次对比一组：检查号 + 两次检查的检查号标识）</label>
+    <textarea id="batch-input" name="pairs" rows="3" spellcheck="false">{"pairs":[{"accession_no":"DEMO-ACC-0001","now_study_uid":"填本次检查标识","prior_study_uid":"填历史检查标识"}]}</textarea>
+    <div class="topbar-actions">
+      <button id="batch-start" type="submit">开始逐条对比</button>
+      <span id="stream-status" class="status" role="status" aria-live="polite">待开始</span>
+    </div>
+  </form>
+</header>
+
+<main id="workbench" class="workbench">
+  <!-- 左栏：本次片与历史片并排依据 -->
+  <section id="pane-left" class="pane pane-left" aria-label="本次与历史片并排依据">
+    <h2 class="pane-title">依据帧</h2>
+    <p class="pane-hint">选中中栏任意一条结论后，这里显示该条结论依据的两帧。</p>
+    <div class="frame-pair">
+      <figure id="frame-now" class="frame">
+        <figcaption>本次片</figcaption>
+        <dl class="frame-meta">
+          <dt>窗位 / 窗宽</dt><dd class="frame-window">—</dd>
+          <dt>帧标识</dt><dd class="frame-uid">—</dd>
+        </dl>
+      </figure>
+      <figure id="frame-prior" class="frame">
+        <figcaption>历史片</figcaption>
+        <dl class="frame-meta">
+          <dt>窗位 / 窗宽</dt><dd class="frame-window">—</dd>
+          <dt>帧标识</dt><dd class="frame-uid">—</dd>
+        </dl>
+      </figure>
+    </div>
+    <div id="frame-detail" class="frame-detail" hidden>
+      <h3>本次结论依据到的帧</h3>
+      <ul id="frame-refs" class="frame-refs"></ul>
+    </div>
+    <p id="delta-note" class="delta-note">—</p>
+  </section>
+
+  <!-- 中栏：逐条流式到达的差异条目 -->
+  <section id="pane-mid" class="pane pane-mid" aria-label="逐条到达的差异条目">
+    <h2 class="pane-title">差异条目</h2>
+    <p class="pane-hint">推理完成一条显示一条；判定为「无法判定」的条目标灰。</p>
+    <ul id="item-list" class="item-list"></ul>
+    <p id="item-empty" class="empty-hint">还没有条目。</p>
+  </section>
+
+  <!-- 右栏：工具调用链与复算信息 -->
+  <section id="pane-right" class="pane pane-right" aria-label="工具调用链与复算信息">
+    <h2 class="pane-title">调用链</h2>
+    <p class="pane-hint">点中栏条目展开：这次结论调了哪些工具、依据哪几帧。</p>
+    <div id="recompute-info" class="recompute">
+      <dl>
+        <dt>条目</dt><dd id="recompute-item">—</dd>
+        <dt>调用次数</dt><dd id="recompute-call-count">—</dd>
+        <dt>留痕可查</dt><dd id="recompute-chain">—</dd>
+        <dt>推理耗时</dt><dd id="recompute-latency">—</dd>
+        <dt>绑定指纹</dt><dd id="recompute-fingerprint">—</dd>
+      </dl>
+    </div>
+    <ol id="tool-chain" class="tool-chain"></ol>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>本系统只输出对比结论与依据，结论需放射科医师人工确认后生效。</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

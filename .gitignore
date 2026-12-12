@@ -1,0 +1,49 @@
+# 运行时与凭据
+.env
+.env.*
+*.key
+*.pem
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 构建与依赖
+node_modules/
+target/
+dist/
+build/
+coverage/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.so
+
+# 运行时数据、日志与缓存
+logs/
+*.log
+cache/
+thumbnails/
+*.db
+*.sqlite3
+
+# 测试数据层之外的样例数据一律不入库，仅保留 data/samples/ 最小脱敏样例
+data/*
+!data/samples/
+!data/samples/**
+
+# round 元数据不应进入产品仓库
+score.json
+progress.txt
+task.json
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
